@@ -3,9 +3,18 @@
   box-sizing: border-box;
 }
 
+html {
+  overflow-x: hidden;
+}
+
 body {
   margin: 0;
   background-color: #faf7ed;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
 }
 /* ====================================
 헤더
@@ -75,11 +84,15 @@ main {
   position: absolute;
   top: 30px;
   z-index: 99;
+  width: 100%;
+  text-align: center;
+  white-space: nowrap;
 }
 
 .main-image {
   border: 1px solid black;
   width: 1200px;
+  max-width: 90%;
   border-radius: 24px;
   margin-top: 150px;
 }
@@ -91,8 +104,10 @@ section.slogan {
   border-radius: 24px;
   background-color: #ffeaeb;
   padding: 30px 50px;
-  position: absolute;
-  top: 780px;
+  max-width: 600px;
+  width: 70%;
+  margin: -80px auto 0;
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -103,6 +118,10 @@ section.slogan {
   font-size: 40px;
   text-align: center;
   margin-top: 0;
+}
+
+.slogan-break {
+  display: none;
 }
 
 .slogan-text {
@@ -121,6 +140,11 @@ section.slogan {
 
 .slogan-button a:hover {
   background-color: #7e7e7e; /* 마우스 올렸을 때 살짝 밝게 (선택) */
+}
+
+.slogan-title .nb,
+.slogan-text .nb {
+  white-space: nowrap;
 }
 
 /* =============================================
@@ -258,7 +282,8 @@ ability
   justify-content: space-between;
   align-items: center;
   margin-top: 80px;
-  margin-bottom: 30px;
+  margin-bottom: 100px;
+  text-align: center;
 }
 
 /* 왼쪽 글 */
@@ -271,6 +296,7 @@ ability
   margin-top: 0;
   margin-bottom: 12px;
   font-size: 26px;
+  font-weight: bold;
 }
 
 /* 설명 */
@@ -278,6 +304,8 @@ ability
   margin: 0;
   line-height: 1.6;
   font-size: 16px;
+  width: 80%;
+  margin: 0 auto;
 }
 
 /* 오른쪽 이미지 */
@@ -426,4 +454,163 @@ footer hr {
   margin-left: 15px;
   color: black;
   text-decoration: none;
+}
+
+/* =================================================
+반응형 (태블릿 / 모바일)
+===================================================== */
+@media (max-width: 1300px) {
+  .footer-content {
+    gap: 60px;
+  }
+}
+
+@media (max-width: 992px) {
+  header {
+    margin: 0 20px;
+  }
+
+  .main-title {
+    font-size: 100px;
+  }
+
+  .main-image {
+    margin-top: 130px;
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    flex-wrap: wrap;
+    row-gap: 10px;
+    margin: 0 10px;
+    padding: 10px 0;
+  }
+
+  .logo img {
+    width: 60px;
+    margin-left: 15px;
+  }
+
+  .login {
+    margin-right: 15px;
+  }
+
+  .nav a {
+    font-size: 16px;
+    margin: 0 8px;
+  }
+
+  .main-title {
+    font-size: 60px;
+    top: 15px;
+  }
+
+  .main-image {
+    margin-top: 70px;
+  }
+
+  section.slogan {
+    padding: 20px 25px;
+    margin-top: -50px;
+  }
+
+  .slogan-title {
+    font-size: 26px;
+  }
+
+  h1 {
+    font-size: 40px;
+  }
+
+  .resume {
+    flex-direction: column;
+    padding: 30px 20px;
+    margin: 100px auto;
+    gap: 30px;
+  }
+
+  .mybrand {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .ability {
+    margin-top: 60px;
+    padding: 0 20px;
+  }
+
+  .ability h1 {
+    padding-top: 60px;
+    margin-bottom: 40px;
+  }
+
+  .ability-item {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-top: 40px;
+  }
+
+  .ability-item img {
+    width: 100%;
+    height: auto;
+  }
+
+  .ability-text {
+    width: 100%;
+  }
+
+  .contact {
+    flex-direction: column;
+    padding: 15px;
+    margin: 30px auto;
+  }
+
+  .contact-image,
+  .contact-box {
+    width: 100%;
+  }
+
+  .contact-image {
+    height: 260px;
+  }
+
+  .contact-box {
+    height: auto;
+    padding: 40px 25px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .footer-right {
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-title {
+    font-size: 42px;
+  }
+
+  section.slogan {
+    padding: 16px 18px;
+  }
+
+  .slogan-title {
+    font-size: 20px;
+  }
+
+  .slogan-break {
+    display: block;
+  }
 }
